@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Привет!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .error h2 {
+            color: #dc3545;
+        }
+
+        .success h2 {
+            color: #28a745;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 4px solid #dc3545;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .back-btn {
+            background: #6c757d;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .button-group form {
+            flex: 1;
+        }
+
+        .button-group button {
+            width: 100%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container {{if .verFalse}}error{{else if .succses}}success{{end}}">
+        {{if .verification}}
+            <h2>Вход</h2>
+            <form method="post" action="/v1/start">
+                <div class="form-group">
+                    <label for="fmailFromAuth">Почта</label>
+                    <input type="email" name="fmailFromAuth" id="fmailFromAuth" required>
+                </div>
+                <div class="form-group">
+                    <label for="fpassFromAuth">Пароль</label>
+                    <input type="password" name="fpassFromAuth" id="fpassFromAuth" required>
+                </div>
+                <button type="submit">Зайти на сайт</button>
+            </form>
+            <div class="button-group">
+                <form method="get" action="/v1/registration">
+                    <button type="submit">Зарегистрироваться</button>
+                </form>
+            </div>
+        {{end}}
+
+        {{if .verFalse}}
+            <h2>Вы не зарегистрированы</h2>
+            <div class="error-message">{{.verFalse}}</div>
+            <form action="/v1/start" method="get">
+                <button type="submit" class="back-btn">Вернуться к регистрации</button>
+            </form>
+        {{end}}
+
+        {{if .succses}}
+            <h2>Успешно! 🎉</h2>
+            <p class="text-center" style="color: #28a745; margin-top: 15px;">Вы успешно авторизовались.</p>
+            <form action="/sfarweqa" method="get"> <!-- дописать переход к серверу -->
+                <button type="submit">Перейти к сайту</button>
+            </form>
+        {{end}}
+    </div>
+</body>
+</html>
